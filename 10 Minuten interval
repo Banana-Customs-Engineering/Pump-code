@@ -1,0 +1,27 @@
+from machine import Pin, PWM
+import time
+
+# Set up the direction pin (on/off digital output)
+dir_pin = Pin(0, Pin.OUT)
+
+# Set up the PWM pin for speed control
+pwm_pin = PWM(Pin(1))
+pwm_pin.freq(1000)
+
+max_pwm = 65535
+
+# Laufzeit und Pause (in Sekunden)
+ON_TIME = 10          # Motor läuft 10 Sekunden
+PAUSE_TIME = 10 * 60  # 10 Minuten Pause (600 Sekunden)
+
+while True:
+    # Richtung einstellen (falls deine Pumpe keine Richtung braucht -> einfach 1 lassen)
+    dir_pin.value(1)
+
+    print("Motor EIN")
+    pwm_pin.duty_u16(max_pwm)  # volle Leistung
+    time.sleep(ON_TIME)
+
+    print("Motor AUS")
+    pwm_pin.duty_u16(0)        # aus
+    time.sleep(PAUSE_TIME)
